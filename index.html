@@ -56,7 +56,8 @@ h1 small{display:block;font-size:19px;line-height:1.3;color:var(--yel);margin-to
 .sheet li b{color:var(--yel);white-space:nowrap}
 .sheet i{font-style:normal;display:inline-block}
 #start>div{position:relative}
-#help{position:absolute;right:20px;top:16px;background:var(--pen);padding:0 12px;font-size:14px}
+#help,#lang{position:absolute;right:20px;top:16px;background:var(--pen);padding:0 12px;font-size:14px}
+#lang{top:-36px;min-width:44px}
 .row.one{grid-template-columns:1fr}
 #share{grid-column:1/-1}#share[hidden]{display:none}
 .row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -69,44 +70,49 @@ h1 small{display:block;font-size:19px;line-height:1.3;color:var(--yel);margin-to
 #lv [aria-pressed=true]{background:var(--yel);color:#163c3a}
 #ek{color:var(--yel);font-weight:700;margin:0 0 2px!important}#ep{font:400 24px/1.3 "Dela Gothic One",sans-serif}#ep:empty{display:none}#ed{white-space:pre-line}
 #hint{font-size:14px;line-height:1.45;min-height:2.9em;color:var(--dim);margin:6px 0 8px!important}
-@media (max-height:600px){.sheet>div{padding:6px 20px 10px}.sheet h1{font-size:28px;margin-bottom:6px}.sheet h1 small{font-size:16px}#help{top:4px}}
+@media (max-height:600px){.sheet>div{padding:6px 20px 10px}.sheet h1{font-size:28px;margin-bottom:6px}.sheet h1 small{font-size:16px}#help{top:4px}#lang{top:-48px}}
 @media (max-width:380px){#hint{min-height:4.35em}}
 @media (max-width:360px){#lead{font-size:13px}}
+/* 英語は題名と見出しが長い。幅に合わせて縮め、「How to Play」は題名の上へ逃がす */
+:lang(en) .sheet h1,:lang(en) .sheet h2{font-size:min(34px,8.4vw)}
+:lang(en) #help{top:-36px;right:76px}
+@media (max-height:600px){:lang(en) .sheet h1{font-size:min(28px,8.4vw)}:lang(en) #help{top:-48px}}
 </style>
 <div id="hud">
-  <div><small id="tl">残り</small><b id="time">2:00</b></div>
-  <div><small>スコア <span id="mul">×1.0</span></small><b id="score">0</b></div>
-  <button id="mus" aria-label="曲" aria-pressed="true">曲</button>
-  <button id="snd" aria-label="効果音" aria-pressed="true">音</button>
-  <button id="pause" aria-label="一時停止">II</button>
-  <div id="meter"><span>混乱</span><div id="bar"><div id="fill"></div></div></div>
+  <div><small id="tl" data-en="Left">残り</small><b id="time">2:00</b></div>
+  <div><small data-en="Score <span id='mul'>×1.0</span>">スコア <span id="mul">×1.0</span></small><b id="score">0</b></div>
+  <button id="mus" data-en="BGM" data-en-label="Music" aria-label="曲" aria-pressed="true">曲</button>
+  <button id="snd" data-en="SFX" data-en-label="Sound effects" aria-label="効果音" aria-pressed="true">音</button>
+  <button id="pause" data-en-label="Pause" aria-label="一時停止">II</button>
+  <div id="meter"><span data-en="Chaos">混乱</span><div id="bar"><div id="fill"></div></div></div>
 </div>
 <div id="stage">
-  <canvas id="cv" aria-label="広場。並んだ列をタップで進めたり止めたりする"></canvas>
+  <canvas id="cv" data-en-label="The plaza. Tap a line to move it or stop it" aria-label="広場。並んだ列をタップで進めたり止めたりする"></canvas>
   <div class="sheet" id="start"><div>
-    <button id="help">遊び方</button>
-    <h1>大行列狂騒曲<small>〜さばいて!司令塔〜</small></h1>
-    <p id="lead">同じ街で同じ日にイベントが全部かぶった。<br>参加者がいっぱいだ! 今日の目玉イベントは……</p>
-    <div id="lv"><button data-v="easy">学祭<small>イージー</small></button><button data-v="normal">ライブ<small>ノーマル</small></button><button data-v="hard">コンベンション<small>ハード</small></button><button data-v="lunatic">万博<small>ルナティック</small></button></div>
+    <button id="lang"></button>
+    <button id="help" data-en="How to Play">遊び方</button>
+    <h1 data-en="Queue Rhapsody<small>~ Command the Crowd! ~</small>">大行列狂騒曲<small>〜さばいて!司令塔〜</small></h1>
+    <p id="lead" data-en="Every event in town landed on the same day.<br>The crowds are here! Today's main event is...">同じ街で同じ日にイベントが全部かぶった。<br>参加者がいっぱいだ! 今日の目玉イベントは……</p>
+    <div id="lv"><button data-v="easy" data-en="School Festival<small>Easy</small>">学祭<small>イージー</small></button><button data-v="normal" data-en="Concert<small>Normal</small>">ライブ<small>ノーマル</small></button><button data-v="hard" data-en="Convention<small>Hard</small>">コンベンション<small>ハード</small></button><button data-v="lunatic" data-en="Expo<small>Lunatic</small>">万博<small>ルナティック</small></button></div>
     <p id="hint"></p>
     <div class="row">
-      <button id="go1">通常モード<small id="b1">2分間を捌き抜け</small></button>
-      <button id="go2">エンドレス<small id="b2">己の限界に挑め</small></button>
+      <button id="go1" data-en="Standard<small id='b1'></small>">通常モード<small id="b1">2分間を捌き抜け</small></button>
+      <button id="go2" data-en="Endless<small id='b2'></small>">エンドレス<small id="b2">己の限界に挑め</small></button>
     </div>
   </div></div>
   <div class="sheet" id="how" hidden><div>
-    <h2>遊び方</h2>
+    <h2 data-en="How to Play">遊び方</h2>
     <ul>
-      <li><b>列をタップ</b><br>同じ色の出口に向かって人が進む。<br>止めることもできる</li>
-      <li>動かしたら他の列とぶつかりそうな<br>列には<b>「待て」</b>と表示される</li>
-      <li>同じ色を一度に送る<br><b>一斉誘導</b>でボーナスを狙え</li>
-      <li><b>列があふれる</b>と隣と混ざって大混乱。<br>満員になる前に進めよう</li>
+      <li data-en="<b>Tap a line</b> to send people to the exit of their color.<br>You can stop them too."><b>列をタップ</b><br>同じ色の出口に向かって人が進む。<br>止めることもできる</li>
+      <li data-en="<b>WAIT</b> means that line would bump into another one.">動かしたら他の列とぶつかりそうな<br>列には<b>「待て」</b>と表示される</li>
+      <li data-en="Send lots of the same color at once for a <b>Mass Move</b> bonus.">同じ色を一度に送る<br><b>一斉誘導</b>でボーナスを狙え</li>
+      <li data-en="<b>If a line overflows</b>, it mixes with the next one. Move it before it's full."><b>列があふれる</b>と隣と混ざって大混乱。<br>満員になる前に進めよう</li>
     </ul>
-    <div class="row one"><button id="close">閉じる</button></div>
+    <div class="row one"><button id="close" data-en="Close">閉じる</button></div>
   </div></div>
   <div class="sheet" id="end" hidden><div>
     <p id="ek"></p><h2 id="et"></h2><p id="ep"></p><p id="ed"></p>
-    <div class="row"><button id="again">もう一度</button><button id="menu" class="sub">タイトルへ</button><button id="share" class="sub" hidden>結果をシェア</button></div>
+    <div class="row"><button id="again" data-en="Play Again">もう一度</button><button id="menu" class="sub" data-en="Title">タイトルへ</button><button id="share" class="sub" hidden>結果をシェア</button></div>
   </div></div>
 </div>
 <script>
@@ -183,7 +189,7 @@ function lined(g,i){const q=g.pens[i].q;let n=0;while(n<q.length){const s=g.F.sp
 function order(g,i,gate){
   const p=g.pens[i];if(g.over||p.gate===gate)return;
   if(p.gate>=0&&p.n>0&&p.clean&&p.last===p.gate&&p.q.length&&p.q[0].c!==p.last){
-    g.pit++;const b=50*Math.min(g.pit,10);g.score+=b;ev(g,'pit',g.F.lanes[i].cx,HEAD,'ぴたり +'+b)}
+    g.pit++;const b=50*Math.min(g.pit,10);g.score+=b;ev(g,'pit',g.F.lanes[i].cx,HEAD,b)}
   p.gate=gate;p.cut=gate<0?0:lined(g,i);p.cd=0;p.wait=0;p.last=-1;p.clean=true;p.n=0;p.push=0;p.self=false;if(gate>=0)g.face=gate;ev(g,gate<0?'stop':'go');
 }
 function risky(g,i){ // 今進めるとぶつかるか(歩いている人が通り過ぎれば解除)
@@ -199,12 +205,12 @@ function multi(g){return (1+2*Math.min(1,g.pens.reduce((s,p)=>s+p.q.length,0)/(g
 // f {sent 送り出した人数, came 着いた人数, gap 止まってからの秒数, bad 無効}
 const rank=n=>T.combo.filter(c=>n>=c[0]).length;
 function sendOff(g,c){let f=g.flow[c];if(!f)f=g.flow[c]={c,sent:0,came:0,gap:0,bad:false};f.gap=0;if(rank(++f.sent)>rank(f.sent-1)&&!f.bad)ev(g,'rank',0,0,'');return f}
-function pay(g,f){const k=rank(f.came);if(f.bad||!k)return;const v=f.came*T.combo[k-1][1],c=f.c;f.bad=true;g.score+=v;g.comboPt+=v;g.best=Math.max(g.best,f.came);g.ev.push({k:'combo',x:GATES[c].x,y:c<2?560:606,s:'一斉誘導!',s2:f.came+'人 +'+v.toLocaleString(),c,rank:k})}
+function pay(g,f){const k=rank(f.came);if(f.bad||!k)return;const v=f.came*T.combo[k-1][1],c=f.c;f.bad=true;g.score+=v;g.comboPt+=v;g.best=Math.max(g.best,f.came);g.ev.push({k:'combo',x:GATES[c].x,y:c<2?560:606,s:f.came,pt:v,c,rank:k})}
 function step(g,dt){
   if(g.over)return;const F=g.F,L=g.lv,cap=F.cap;g.t+=dt;g.calm+=dt;
   // 来場:26秒ごとに団体が着く(rush 1=予告 2=到着中)
   const ph=g.t%26;g.rush=ph>16&&ph<=19?1:ph>19?2:0;
-  const was=g.big&&g.big.on,B=g.big=bigRush(g);if(B)g.rush=0;if(B&&B.on&&!was){g.wave=null;ev(g,'big',195,300,'ラッシュタイム!')}
+  const was=g.big&&g.big.on,B=g.big=bigRush(g);if(B)g.rush=0;if(B&&B.on&&!was){g.wave=null;ev(g,'big',195,300,1)}
   const fast=B&&B.on?T.bigFast:1,rest=g.mode=='endless'&&g.t>=120&&(g.t-40)%60>=20&&(g.t-40)%60<30;
   const r=(L.rate0+(L.rate1-L.rate0)*Math.min(1,g.t/120)+(g.mode=='endless'?Math.max(0,g.t-120)*L.up:0))*(B&&B.on?L.big:rest?T.lull:g.rush==2?L.rush:.88);
   g.news=null;L.open.forEach((t,i)=>{if(!t)return;if(g.t>=t-4&&g.t<t+3)g.news={i,on:g.t>=t};if(g.t>=t&&g.t-dt<t){g.force=i;g.wave=null;ev(g,'open')}}); // 出口が開く
@@ -224,7 +230,7 @@ function step(g,dt){
   // しびれを切らす列:予告(push が残り秒)のあと、先頭の人の出口へ勝手に進み出す。同時に予告するのは1列だけ
   if(L.surge){const u=L.surge,full=p=>p.gate<0&&p.q.length>=cap*u.at&&lined(g,g.pens.indexOf(p))>0;let i=g.pens.findIndex(p=>p.push>0);
     if(i<0){g.calmQ-=dt;if(g.calmQ<=0){g.pens.forEach((p,k)=>{if(full(p)&&(i<0||p.q.length>g.pens[i].q.length))i=k});if(i>=0){g.pens[i].push=u.warn;g.calmQ=u.gap;ev(g,'warn')}}}
-    else{const p=g.pens[i];if(!full(p))p.push=0;else if((p.push-=dt)<=0){order(g,i,p.q[0].c);p.self=true;ev(g,'surge',F.lanes[i].cx,HEAD,'進み出した!')}}}
+    else{const p=g.pens[i];if(!full(p))p.push=0;else if((p.push-=dt)<=0){order(g,i,p.q[0].c);p.self=true;ev(g,'surge',F.lanes[i].cx,HEAD,1)}}}
   // 列
   let over=0;
   g.pens.forEach((p,i)=>{
@@ -241,17 +247,17 @@ function step(g,dt){
       if(g.rnd()<dt*1.6){ // あふれた列は隣と混ざる
         const j=i==0?1:i==F.n-1?i-1:i+(g.rnd()<.5?1:-1),z=g.pens[j].q;
         if(z.length>4){const a=cap-1-Math.floor(g.rnd()*20),b=Math.floor(g.rnd()*z.length),A=p.q[a],B=z[b];
-          if(A&&A.c!==B.c){p.q[a]=B;z[b]=A;g.mix++;ev(g,'mix',A.x,A.y,'列どこ?')}}
+          if(A&&A.c!==B.c){p.q[a]=B;z[b]=A;g.mix++;ev(g,'mix',A.x,A.y,1)}}
       }}
   });
   if(over)hurt(g,Math.min(T.cOverMax,over*T.cOver)*dt,'over');
   // 歩行者
   for(const w of g.walk){w.d+=T.speed*fast*dt;const P=F.path[w.p][w.g],s=along(P,Math.min(w.d,P.L));const o=w.o*Math.min(1,w.d/30);const z=Math.max(0,1-w.d/40);w.x=s[0]-s[3]*o+w.ox*z;w.y=s[1]+s[2]*o+w.oy*z}
   for(let a=0;a<g.walk.length;a++)for(let b=a+1;b<g.walk.length;b++){const A=g.walk[a],B=g.walk[b];
-    if(A.g!==B.g&&A.p!==B.p&&!A.x_&&!B.x_&&Math.hypot(A.x-B.x,A.y-B.y)<T.hit){A.x_=B.x_=1;A.f.bad=B.f.bad=true;hurt(g,2*T.cCross,'cross');lose(g,A);lose(g,B);ev(g,'hit',A.x,A.y,'いたっ!')}}
+    if(A.g!==B.g&&A.p!==B.p&&!A.x_&&!B.x_&&Math.hypot(A.x-B.x,A.y-B.y)<T.hit){A.x_=B.x_=1;A.f.bad=B.f.bad=true;hurt(g,2*T.cCross,'cross');lose(g,A);lose(g,B);ev(g,'hit',A.x,A.y,1)}}
   g.walk=g.walk.filter(w=>{if(w.x_)return false;if(w.d<F.path[w.p][w.g].L)return true;
     if(w.c===w.g){g.done++;w.f.came++;if(w.f.came==w.f.sent&&g.flow[w.g]!=w.f)pay(g,w.f);g.score+=Math.round(T.hitPt*multi(g))}
-    else{w.f.bad=true;hurt(g,T.cWrong,'wrong');w.x=Math.min(W-12,w.x);w.y=Math.min(560,w.y);lose(g,w);ev(g,'bad',w.x,w.y,'出口ちがう!')}
+    else{w.f.bad=true;hurt(g,T.cWrong,'wrong');w.x=Math.min(W-12,w.x);w.y=Math.min(560,w.y);lose(g,w);ev(g,'bad',w.x,w.y,1)}
     return false});
   // 迷子:しばらくさまよい、どこかの最後尾へ
   g.lost=g.lost.filter(m=>{m.t-=dt;m.a+=(g.rnd()-.5)*9*dt;m.x+=Math.cos(m.a)*38*dt;m.y+=Math.sin(m.a)*38*dt;
@@ -364,6 +370,33 @@ const BGM={ac:null,m:null,it:null,cur:null,off:0,open:0,on:true,
 {
 const $=i=>document.getElementById(i),cv=$('cv'),c=cv.getContext('2d'),stage=$('stage');
 let g=newGame('time'),play=false,paused=false,mode='time',lv='easy',sound=true,ac=null,bus=null,S=1,bg=null,bgn=0,fx=[];
+// ===== 言葉:日本語と英語。動かない文字は HTML にあり、英語は data-en / data-en-label に書く =====
+const count=n=>n.toLocaleString()+(n==1?' person':' people');
+const TEXT={
+  ja:{title:document.title,left:'残り',time:'経過',form:'整列中',empty:'空き',cut:'止めて!',limit:'限界!',stop:'止める',wait:'待て',ok:'OK',
+    rush:n=>['ラッシュ!残り',n,''],rushSoon:'まもなくラッシュを迎えそうだ',gate:(i,on)=>GATES[i].n+(on?'側出口が開いた!':'側出口が開く!'),crowdSoon:'参加者が大勢来そうだ!',crowd:'参加者が大勢来た!',sent:n=>n+'人',
+    pop:{pit:e=>'ぴたり +'+e.s,combo:e=>'一斉誘導!',big:e=>'ラッシュタイム!',surge:e=>'進み出した!',mix:e=>'列どこ?',hit:e=>'いたっ!',bad:e=>'出口ちがう!'},combo:e=>e.s+'人 +'+e.pt.toLocaleString(),
+    win:'捌ききった!',lose:'待機列、崩壊',result:'リザルト',done:n=>n.toLocaleString()+'人さばいた!',pt:n=>n.toLocaleString()+'点',rec:'自己ベスト!',most:n=>`一斉誘導は最大${n}人`,
+    lasted:t=>`${t}耐えた。`,fell:t=>`${t}に崩壊。`,why:(a,b,c)=>`混乱の原因は、<i>あふれ${a}%、</i><i>衝突${b}%、</i><i>行き先違い${c}%。</i>`,
+    share:'結果をシェア',copied:'文章をコピーした!',failed:'シェアできなかった',post:(ek,end,n)=>`【大行列狂騒曲】${ek}${end?'のエンドレス':''}で${n}`,tag:'#大行列狂騒曲',endless:' エンドレス',name:'大行列狂騒曲',sub:'〜さばいて!司令塔〜',big:76,
+    best:'ベスト ',go1:'2分間を捌き抜け',go2:'己の限界に挑め',
+    // 「|」は行を折ってよい場所
+    hint:{easy:'残り30秒で|お客さんが|わんさか|押し寄せる',normal:'待機列が長くなると|しびれを切らして|勝手に進んじゃう。|残り30秒で|もっと人が押し寄せる',hard:'待機列は|6本に増えた。|みんな早く入りたくて|うずうずしている',lunatic:'世界中から|お客さんが押し寄せる。|列を止めるのも|自分の仕事。|歴戦の司令塔向け'}},
+  en:{title:'Queue Rhapsody ~ Command the Crowd! ~',left:'Left',time:'Time',form:'Forming',empty:'Empty',cut:'STOP!',limit:'LIMIT!',stop:'Stop',wait:'WAIT',ok:'OK',
+    rush:n=>['Rush! ',n,' left'],rushSoon:'A rush is coming soon!',gate:(i,on)=>['Bottom-left','Bottom-right','Right','Left'][i]+(on?' exit is open!':' exit opening soon!'),crowdSoon:'A big crowd is coming!',crowd:'A big crowd is here!',sent:n=>''+n,
+    pop:{pit:e=>'Perfect +'+e.s,combo:e=>'Mass Move!',big:e=>'RUSH TIME!',surge:e=>"They're moving!",mix:e=>"Where's my line?",hit:e=>'Ouch!',bad:e=>'Wrong exit!'},combo:e=>count(e.s)+' +'+e.pt.toLocaleString(),
+    win:'Crowd Cleared!',lose:'Lines Collapsed',result:'Results',done:n=>count(n)+' guided!',pt:n=>n.toLocaleString()+' pts',rec:'New best!',most:n=>'Biggest Mass Move: '+count(n),
+    lasted:t=>`Survived ${t}. `,fell:t=>`Collapsed at ${t}. `,why:(a,b,c)=>`Causes of chaos: <i>overflow ${a}%,</i> <i>collisions ${b}%,</i> <i>wrong exits ${c}%.</i>`,
+    share:'Share Result',copied:'Text copied!',failed:"Couldn't share",post:(ek,end,n)=>`[Queue Rhapsody] ${ek}${end?' (Endless)':''}: ${n}`,tag:'#QueueRhapsody',endless:' - Endless',name:'Queue Rhapsody',sub:'~ Command the Crowd! ~',big:68,
+    best:'Best ',go1:'Survive 2 minutes',go2:'Test your limits',
+    hint:{easy:'Crowds pour in for the last 30 seconds.',normal:'Long lines get restless and move on their own. Even more people rush in for the last 30 seconds.',hard:'Now there are 6 lines. Everyone is itching to get in.',lunatic:'Visitors pour in from all over the world. Stopping the lines is your job too. For veteran commanders.'}}
+};
+let lang=/^ja/i.test(navigator.language||'')?'ja':'en';try{const v=localStorage.getItem('hiroba-lang');if(TEXT[v])lang=v}catch(e){}
+let TX=TEXT[lang];
+function setLang(v){lang=v;TX=TEXT[v];document.documentElement.lang=v;document.title=TX.title;
+  for(const e of document.querySelectorAll('[data-en]')){e.ja??=e.innerHTML;e.innerHTML=v=='en'?e.dataset.en:e.ja}
+  for(const e of document.querySelectorAll('[data-en-label]')){e.jaLabel??=e.getAttribute('aria-label');e.setAttribute('aria-label',v=='en'?e.dataset.enLabel:e.jaLabel)}
+  $('lang').textContent=v=='en'?'JP':'EN';$('lang').setAttribute('aria-label',v=='en'?'日本語にする':'Switch to English');bests()}
 let best={};try{best=JSON.parse(localStorage.getItem('hiroba-best9')||'{}')}catch(e){}
 const mmss=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 function rr(x,X,Y,w,h,r){x.beginPath();x.roundRect(X,Y,w,h,r)}
@@ -431,16 +464,18 @@ function draw(now){
     // 「待て」から「OK」に変わったら、白く光って輪が広がる(0.45秒)。「待て」が0.3秒未満なら光らせない
     const ok=k>=0&&!go&&!cut&&!pu&&!rk[i];if(ok&&p.held&&now-p.held>300)p.lit=now;p.held=k>=0&&!go&&rk[i]?p.held||now:0;
     const z=ok?1-(now-p.lit)/450:0;if(z>0){c.globalAlpha=z;c.fillStyle='#fff';rr(c,X-w/2,Y-19,w,40,9);c.fill();const e=2+7*(1-z);c.strokeStyle='#fff';c.lineWidth=3;rr(c,X-w/2-e,Y-19-e,w+2*e,40+2*e,9+e);c.stroke();c.globalAlpha=1}
-    if(k<0){label(p.q.length?'整列中':'空き',X,Y+1,14,'#b5cdc4');return}
-    const dark=rk[i]&&!pu,ink=dark?'#ffb7a3':'#163c3a';label(cut?'止めて!':pu?'限界!':go?'止める':rk[i]?'待て':'OK',X,Y-8,14,ink);
+    if(k<0){label(p.q.length?TX.form:TX.empty,X,Y+1,14,'#b5cdc4');return}
+    const dark=rk[i]&&!pu,ink=dark?'#ffb7a3':'#163c3a';label(cut?TX.cut:pu?TX.limit:go?TX.stop:rk[i]?TX.wait:TX.ok,X,Y-8,14,ink);
     c.fillStyle=dark?COL[k]:'#163c3a';body(c,k,X-10,Y+11,5);label(p.run,X+8,Y+11,14,ink)});
-  const B=g.big,nw=B?null:g.news,say=B?(B.on?'ラッシュ!残り'+Math.ceil(B.left):'まもなくラッシュを迎えそうだ'):nw?(nw.on?GATES[nw.i].n+'側出口が開いた!':GATES[nw.i].n+'側出口が開く!'):g.rush==1?'参加者が大勢来そうだ!':g.rush?'参加者が大勢来た!':'';
-  if(say){c.globalAlpha=(B?!B.on:nw?!nw.on:g.rush==1)&&now%500<200?.55:1;c.fillStyle=B?'#ffd23f':nw?COL[nw.i]:'#f6f4e8';c.font='700 14px "Zen Kaku Gothic New",sans-serif';const w=Math.max(132,c.measureText(say).width+24);rr(c,X0-w/2,3,w,24,12);c.fill();c.globalAlpha=1;label(say,X0,16,14,'#163c3a')}
+  const B=g.big,nw=B?null:g.news,say=B?(B.on?TX.rush(Math.ceil(B.left)):TX.rushSoon):nw?TX.gate(nw.i,nw.on):g.rush==1?TX.crowdSoon:g.rush?TX.crowd:'';
+  if(say){c.globalAlpha=(B?!B.on:nw?!nw.on:g.rush==1)&&now%500<200?.55:1;c.fillStyle=B?'#ffd23f':nw?COL[nw.i]:'#f6f4e8';c.font='700 14px "Zen Kaku Gothic New",sans-serif';const w=Math.max(132,c.measureText(Array.isArray(say)?say[0]+'00'+say[2]:say).width+24);rr(c,X0-w/2,3,w,24,12);c.fill();c.globalAlpha=1;Array.isArray(say)?ticker(say,X0,16,14,'#163c3a'):label(say,X0,16,14,'#163c3a')}
   // 一斉誘導:続いている人数を出口のそばに出す。段階が上がるほど大きい
-  g.flow.forEach((f,i)=>{if(!f||f.bad||f.sent<10)return;const k=rank(f.sent);label(f.sent+'人',i<2?GATES[i].x:i==2?W-34:34,i<2?564:562,14+k*2.5,k?'#ffd23f':'#f6f4e8',1)});
+  g.flow.forEach((f,i)=>{if(!f||f.bad||f.sent<10)return;const k=rank(f.sent);label(TX.sent(f.sent),i<2?GATES[i].x:i==2?W-34:34,i<2?564:562,14+k*2.5,k?'#ffd23f':'#f6f4e8',1)});
   fx=fx.filter(f=>(f.t-=f.k=='big'||f.k=='combo'?.009:.016)>0);for(const f of fx){c.globalAlpha=Math.min(1,f.t*2);if(f.k=='combo'){const X=Math.max(66,Math.min(W-66,f.x)),Y=f.y-22-(1-f.t)*16;label(f.s,X,Y-19,17+f.rank*2,'#ffd23f',1);label(f.s2,X,Y,15+f.rank,'#fff',1);c.globalAlpha=1;continue}label(f.s,f.k=='big'?W/2:Math.max(46,Math.min(W-46,f.x)),f.y-22-(1-f.t)*16,f.k=='big'?34:f.k=='pit'?17:14,f.k=='big'?'#ffd23f':f.k=='pit'?'#fff':'#ffb7a3',1);c.globalAlpha=1}
 }
 function label(s,X,Y,z,col,edge){c.font=`700 ${z}px "Zen Kaku Gothic New",sans-serif`;c.textAlign='center';c.textBaseline='middle';if(edge){c.strokeStyle='#0e2b2a';c.lineWidth=4;c.lineJoin='round';c.strokeText(s,X,Y)}c.fillStyle=col;c.fillText(s,X,Y)}
+// [前,数字,後ろ]:数字を2桁分の枠に右寄せで描き、桁が減っても前後の文字を動かさない
+function ticker([a,n,b],X,Y,z,col){c.font=`700 ${z}px "Zen Kaku Gothic New",sans-serif`;c.textBaseline='middle';c.fillStyle=col;const m=s=>c.measureText(s).width,d=Math.max(...[...'0123456789'].map(m)),t=(''+n).padStart(2);let x=X-(m(a)+d*2+m(b))/2;c.textAlign='left';c.fillText(a,x,Y);x+=m(a);c.textAlign='center';for(const k of t){c.fillText(k,x+d/2,Y);x+=d}c.textAlign='left';c.fillText(b,x,Y)}
 function beep(f,l,v=.05,type='square',f2){if(!sound||!ac)return;const o=ac.createOscillator(),a=ac.createGain(),t=ac.currentTime;o.type=type;o.frequency.setValueAtTime(f,t);if(f2)o.frequency.linearRampToValueAtTime(f2,t+l);a.gain.setValueAtTime(v*1.8,t);a.gain.exponentialRampToValueAtTime(.0001,t+l);o.connect(a).connect(bus);o.start(t);o.stop(t+l)}
 const SE={ui:()=>beep(1175,.07,.04,'triangle'),no:()=>beep(196,.09,.05,'triangle',165),win:()=>[587,740,880,1175,1480].forEach(f=>beep(f,.9,.035,'triangle')),lose:()=>[392,330,262,196].forEach((f,i)=>setTimeout(()=>beep(f,.24,.06,'sawtooth',f*.9),i*130)),
   rank:()=>beep(1760,.12,.04,'triangle'),combo:e=>[587,740,880,1175,1480].slice(0,e.rank+1).forEach((f,i)=>setTimeout(()=>beep(f,.2,.06,'triangle'),i*70)),
@@ -448,26 +483,26 @@ const SE={ui:()=>beep(1175,.07,.04,'triangle'),no:()=>beep(196,.09,.05,'triangle
 let lastSE={};
 function audio(){try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){} // iPhone の消音時にも鳴らす
   try{if(!ac){ac=new(window.AudioContext||webkitAudioContext)();bus=ac.createDynamicsCompressor();bus.threshold.value=-8;bus.ratio.value=12;bus.connect(ac.destination)}if(ac.state!='running')ac.resume()}catch(e){}}
-function hud(){$('time').textContent=g.mode=='time'?mmss(Math.ceil(Math.max(0,T.limit-g.t))):mmss(g.t);$('tl').textContent=g.mode=='time'?'残り':'経過';$('score').textContent=g.score.toLocaleString();$('score').className=g.score>99999?'long':'';$('mul').textContent='×'+multi(g).toFixed(1);$('fill').style.width=g.chaos+'%'}
+function hud(){$('time').textContent=g.mode=='time'?mmss(Math.ceil(Math.max(0,T.limit-g.t))):mmss(g.t);$('tl').textContent=g.mode=='time'?TX.left:TX.time;$('score').textContent=g.score.toLocaleString();$('score').className=g.score>99999?'long':'';$('mul').textContent='×'+multi(g).toFixed(1);$('fill').style.width=g.chaos+'%'}
 let prev=0,rest=0;
 function frame(now){
   const dt=Math.min(.1,(now-prev)/1000);prev=now;
   if(play&&!paused){rest+=dt;while(rest>=1/60){step(g,1/60);rest-=1/60}
-    for(const e of g.ev){if(e.s&&(e.k=='pit'||e.k=='combo'||fx.filter(f=>f.k==e.k).length<2))fx.push({...e,t:1});if(!(now-lastSE[e.k]<(e.k=='go'||e.k=='stop'?15:120))){lastSE[e.k]=now;SE[e.k]&&SE[e.k](e)}}g.ev=[];
+    for(const e of g.ev){if(e.s&&(e.k=='pit'||e.k=='combo'||fx.filter(f=>f.k==e.k).length<2))fx.push({...e,s:TX.pop[e.k](e),s2:e.k=='combo'?TX.combo(e):'',t:1});if(!(now-lastSE[e.k]<(e.k=='go'||e.k=='stop'?15:120))){lastSE[e.k]=now;SE[e.k]&&SE[e.k](e)}}g.ev=[];
     if(g.over)finish();else BGM.tick(g)}
   if(bg)draw(now);hud();requestAnimationFrame(frame);
 }
 function begin(m){mode=m;g=newGame(m,lv);fx=[];play=true;paused=false;rest=0;$('pause').textContent='II';$('start').hidden=$('end').hidden=true;
   audio();try{BGM.begin(m)}catch(e){}SE.go()}
-function why(){const w=g.why,s=w.over+w.cross+w.wrong||1,p=v=>Math.round(v/s*100);return `\n混乱の原因は、<i>あふれ${p(w.over)}%、</i><i>衝突${p(w.cross)}%、</i><i>行き先違い${p(w.wrong)}%。</i>`}
+function why(){const w=g.why,s=w.over+w.cross+w.wrong||1,p=v=>Math.round(v/s*100);return '\n'+TX.why(p(w.over),p(w.cross),p(w.wrong))}
 // ===== 結果のシェア:SHARE_URL は公開先のURL。空にするとボタンが消える =====
 const SHARE_URL='https://mistypath1984.github.io/queue-rhapsody/';
 let shot=null; // {text 投稿文, file 結果の画像}
-function prepShare(rec,end,n){const ek=$('ek').textContent,pt=g.score.toLocaleString()+'点',best1=rec?' 自己ベスト!':'',cb=g.best?`一斉誘導は最大${g.best}人`:'';
-  const me=shot={text:[`【大行列狂騒曲】${ek}${end?'のエンドレス':''}で${n}`,pt+best1,cb,'#大行列狂騒曲',SHARE_URL].filter(Boolean).join('\n'),file:null};
-  $('share').hidden=false;$('share').textContent='結果をシェア';
+function prepShare(rec,end,n){const ek=$('ek').textContent,pt=TX.pt(g.score),best1=rec?' '+TX.rec:'',cb=g.best?TX.most(g.best):'';
+  const me=shot={text:[TX.post(ek,end,n),pt+best1,cb,TX.tag,SHARE_URL].filter(Boolean).join('\n'),file:null};
+  $('share').hidden=false;$('share').textContent=TX.share;
   // 押された瞬間に開けるよう先に作る。できるまで(長くて2.5秒)ボタンは押せない
-  const b=$('share'),on=()=>{if(shot==me)b.disabled=false},draw=()=>{if(shot!=me)return;try{card(ek+(end?' エンドレス':''),$('et').textContent,pt,rec,[n,cb]).toBlob(f=>{if(f)me.file=new File([f],'result.png',{type:'image/png'});on()},'image/png')}catch(e){on()}};
+  const b=$('share'),on=()=>{if(shot==me)b.disabled=false},draw=()=>{if(shot!=me)return;try{card(ek+(end?TX.endless:''),$('et').textContent,pt,rec,[n,cb]).toBlob(f=>{if(f)me.file=new File([f],'result.png',{type:'image/png'});on()},'image/png')}catch(e){on()}};
   b.disabled=true;Promise.race([Promise.all([cardFonts(),new Promise(k=>setTimeout(k,600))]),new Promise(k=>setTimeout(k,2500))]).then(draw,draw)}
 // 書体は使う文字の分だけ届くので、画像に出る文字を起動時に読んでおく
 function cardFonts(){const t='大行列狂騒曲〜さばいて!司令塔捌ききった待機列、崩壊リザルト0123456789,点人一斉誘導は最大自己ベスト学祭ライブコンベンション万博エンドレス';return Promise.all(['400 40px "Dela Gothic One"','700 40px "Zen Kaku Gothic New"'].map(f=>document.fonts.load(f,t)))}
@@ -476,24 +511,22 @@ function card(ek,et,pt,rec,li){const k=document.createElement('canvas'),x=k.getC
   const t=(s,X,Y,z,col,f,max)=>{x.font=(f==Z?'700 ':'400 ')+z+'px '+f;x.fillStyle=col;x.fillText(s,X,Y,max)};
   x.fillStyle='#163c3a';x.fillRect(0,0,1200,630);const sw=cv.width,sh=Math.min(cv.height,sw*630/440),sy=(cv.height-sh)*.75;x.drawImage(cv,0,sy,sw,sh,760,0,440,630); // 右は終わった瞬間の広場
   x.fillStyle='#ffd23f';x.fillRect(754,0,6,630);
-  t('大行列狂騒曲',56,92,48,'#f6f4e8',D);t('〜さばいて!司令塔〜',56,134,28,'#ffd23f',D);
-  t(ek,56,232,34,'#ffd23f',Z,660);t(et,56,316,76,'#f6f4e8',D,660);
-  t(pt,56,424,64,'#ffd23f',D,rec?440:660);if(rec){const w=Math.min(440,x.measureText(pt).width);t('自己ベスト!',56+w+22,420,30,'#ff9b80',Z,200)}
+  t(TX.name,56,92,48,'#f6f4e8',D);t(TX.sub,56,134,28,'#ffd23f',D);
+  t(ek,56,232,34,'#ffd23f',Z,660);t(et,56,316,TX.big,'#f6f4e8',D,660);
+  t(pt,56,424,64,'#ffd23f',D,rec?440:660);if(rec){const w=Math.min(440,x.measureText(pt).width);t(TX.rec,56+w+22,420,30,'#ff9b80',Z,200)}
   li.filter(Boolean).forEach((s,i)=>t(s,56,496+i*54,36,'#f6f4e8',Z,660));return k}
 async function share(){const s=shot;if(!s)return;const touch=matchMedia('(pointer:coarse)').matches;
   if(touch&&navigator.share){const d={text:s.text};if(s.file&&navigator.canShare&&navigator.canShare({files:[s.file]}))d.files=[s.file];try{await navigator.share(d);return}catch(e){if(e.name=='AbortError')return}} // 閉じただけなら何もしない
   else if(open('https://x.com/intent/post?text='+encodeURIComponent(s.text),'_blank'))return;
-  try{await navigator.clipboard.writeText(s.text);$('share').textContent='文章をコピーした!'}catch(e){$('share').textContent='シェアできなかった'}}
+  try{await navigator.clipboard.writeText(s.text);$('share').textContent=TX.copied}catch(e){$('share').textContent=TX.failed}}
 function finish(){play=false;if(g.over=='win')SE.win();else{BGM.stop();SE.lose()}const m=mode+'-'+lv,win=g.over=='win',rec=g.score>(best[m]||0);if(rec){best[m]=g.score;try{localStorage.setItem('hiroba-best9',JSON.stringify(best))}catch(e){}}
-  const end=m.startsWith('endless'),n=g.done.toLocaleString()+'人さばいた!',c=g.best?`一斉誘導は最大${g.best}人`:'';
-  $('ek').textContent=document.querySelector(`#lv [data-v=${lv}]`).firstChild.data;$('et').textContent=end?'リザルト':win?'捌ききった!':'待機列、崩壊';$('ep').textContent=end?n:'';
-  $('ed').innerHTML=`${g.score.toLocaleString()}点${rec?' 自己ベスト!':''}\n`+(end?`${mmss(g.t)}耐えた。${c}`:n+' '+c+(win?'':`\n${mmss(g.t)}に崩壊。`+why()));
+  const end=m.startsWith('endless'),n=TX.done(g.done),c=g.best?lang=='en'?`<i>${TX.most(g.best)}</i>`:TX.most(g.best):'';
+  $('ek').textContent=document.querySelector(`#lv [data-v=${lv}]`).firstChild.data;$('et').textContent=end?TX.result:win?TX.win:TX.lose;$('ep').textContent=end?n:'';
+  $('ed').innerHTML=`${TX.pt(g.score)}${rec?' '+TX.rec:''}\n`+(end?TX.lasted(mmss(g.t))+c:n+' '+c+(win?'':'\n'+TX.fell(mmss(g.t))+why()));
   $('again').disabled=$('menu').disabled=true;setTimeout(()=>$('again').disabled=$('menu').disabled=false,600);$('end').hidden=false;bests();if(SHARE_URL)prepShare(rec,end,n)}
-// 「|」は行を折ってよい場所
-const HINT={easy:'残り30秒で|お客さんが|わんさか|押し寄せる',normal:'待機列が長くなると|しびれを切らして|勝手に進んじゃう。|残り30秒で|もっと人が押し寄せる',hard:'待機列は|6本に増えた。|みんな早く入りたくて|うずうずしている',lunatic:'世界中から|お客さんが押し寄せる。|列を止めるのも|自分の仕事。|歴戦の司令塔向け'};
-function bests(){const f=m=>best[m+'-'+lv];$('b1').textContent=f('time')?'ベスト '+f('time').toLocaleString():'2分間を捌き抜け';$('b2').textContent=f('endless')?'ベスト '+f('endless').toLocaleString():'己の限界に挑め';
-  $('hint').innerHTML=HINT[lv].split('|').map(t=>`<i>${t}</i>`).join('');for(const b of document.querySelectorAll('#lv button'))b.setAttribute('aria-pressed',b.dataset.v==lv)}
-$('share').onclick=share;$('help').onclick=()=>{$('start').hidden=true;$('how').hidden=false};$('close').onclick=()=>{$('how').hidden=true;$('start').hidden=false};
+function bests(){const f=m=>best[m+'-'+lv];$('b1').textContent=f('time')?TX.best+f('time').toLocaleString():TX.go1;$('b2').textContent=f('endless')?TX.best+f('endless').toLocaleString():TX.go2;
+  $('hint').innerHTML=TX.hint[lv].split('|').map(t=>`<i>${t}</i>`).join('');for(const b of document.querySelectorAll('#lv button'))b.setAttribute('aria-pressed',b.dataset.v==lv)}
+$('share').onclick=share;$('lang').onclick=()=>{setLang(lang=='ja'?'en':'ja');try{localStorage.setItem('hiroba-lang',lang)}catch(e){}};$('help').onclick=()=>{$('start').hidden=true;$('how').hidden=false};$('close').onclick=()=>{$('how').hidden=true;$('start').hidden=false};
 for(const b of document.querySelectorAll('#lv button'))b.onclick=()=>{lv=b.dataset.v;g=newGame('time',lv);try{localStorage.setItem('hiroba-lv',lv)}catch(e){}bests()};
 try{const v=localStorage.getItem('hiroba-lv');if(LV[v])lv=v}catch(e){}
 function toggle(v){if(!play)return;paused=v??!paused;$('pause').textContent=paused?'▶':'II';BGM.pause(paused)}
@@ -507,7 +540,7 @@ function press(i){const p=g.pens[i];if(!p)return;if(paused||p.gate<0&&!lined(g,i
 cv.addEventListener('pointerdown',e=>{if(!play)return;e.preventDefault();const[x]=at(e);press(Math.max(0,Math.min(g.F.n-1,Math.floor((x-PX)/g.F.w))))});
 addEventListener('keydown',e=>{if(!play)return;const k=e.key;if(k=='p')toggle();if('123456'.includes(k))press(k-1)});
 function fit(){const w=stage.clientWidth,h=stage.clientHeight,s=Math.min(w/W,h/H);if(s<=0)return;const r=Math.min(3,devicePixelRatio||1);cv.style.width=W*s+'px';cv.style.height=H*s+'px';cv.width=Math.round(W*s*r);cv.height=Math.round(H*s*r);S=cv.width/W;paint()}
-const ro=new ResizeObserver(fit);ro.observe(stage);fit();bests();requestAnimationFrame(t=>{prev=t;frame(t)});
+const ro=new ResizeObserver(fit);ro.observe(stage);fit();setLang(lang);requestAnimationFrame(t=>{prev=t;frame(t)});
 window.dbg=()=>g;
 }
 </script>
